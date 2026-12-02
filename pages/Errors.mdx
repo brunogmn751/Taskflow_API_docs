@@ -31,7 +31,7 @@ TaskFlow uses standard HTTP status codes. Every error response has the same JSON
 
 <AccordionGroup>
   <Accordion title="401: Missing or invalid API key">
-    Check that the `Authorization` header is present and uses the `Bearer` prefix: `Authorization: Bearer <your_api_key>`. See [Authentication](/drafts/authentication).
+    Check that the `Authorization` header is present and uses the `Bearer` prefix: `Authorization: Bearer <your_api_key>`. See [Authentication](/pages/Authentication).
   </Accordion>
   <Accordion title="400: The 'name' field is required">
     `POST /projects` needs a non-empty `name` string.
@@ -50,10 +50,10 @@ TaskFlow uses standard HTTP status codes. Every error response has the same JSON
     ```
   </Accordion>
   <Accordion title="404: No project found">
-    The `project_id` doesn't exist. Check for typos. If this happens after a period of inactivity it is possible the API went idle, erasing the data and you need to create the project again. See [Limitations](/drafts/limitations).
+    The `project_id` doesn't exist. Check for typos. If this happens after a period of inactivity it is possible the API went idle, erasing the data and you need to create the project again. See [Limitations](/pages/Limitations).
   </Accordion>
   <Accordion title="404: No task found">
-    The `task_id` doesn't exist, or the task was already deleted. If this happens after a period of inactivity it is possible the API went idle, erasing the data and you need to create the project again. See [Limitations](/drafts/limitations).
+    The `task_id` doesn't exist, or the task was already deleted. If this happens after a period of inactivity it is possible the API went idle, erasing the data and you need to create the project again. See [Limitations](/pages/Limitations).
   </Accordion>
 </AccordionGroup>
 
