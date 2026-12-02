@@ -1,0 +1,194 @@
+---
+title: "Quickstart"
+description: "Create a project, add a task, and update it in five minutes."
+---
+
+
+In this guide, you write a short Node.js script that creates a project, adds a task, moves it to `done`, and deletes it.
+
+## Prerequisites
+
+- A TaskFlow API key
+- [Node.js](https://nodejs.org) 20.6 or later, which supports `fetch` and `.env` files
+
+
+<Note>
+  The first request after the API has been idle can from 15 to 60 seconds. Later requests respond in under a second.
+</Note>
+
+## Setting up your project
+
+<Steps>
+  <Step title="Store your API key">
+    Create a file named `.env` in an empty folder:
+
+    ```bash .env
+    TASKFLOW_API_KEY=<your_api_key>
+    TASKFLOW_URL=https://test-writechoice.onrender.com
+    ```
+
+
+  </Step>
+
+  <Step title="Create a request helper">
+    Create a file named `quickstart.mjs`. The `taskflow` function adds the API key to every request and throws an error with the API's message when a request fails:
+
+    ```javascript quickstart.mjs
+    const { TASKFLOW_URL, TASKFLOW_API_KEY } = process.env;
+
+    async function taskflow(method, path, body) {
+      const response = await fetch(`${TASKFLOW_URL}${path}`, {
+        method,
+        headers: {
+          Authorization: `Bearer ${TASKFLOW_API_KEY}`,
+          "Content-Type": "application/json",
+        },
+        body: body ? JSON.stringify(body) : undefined,
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(`${response.status} ${data.error}: ${data.message}`);
+      }
+
+      return data;
+    }
+    ```
+  </Step>
+</Steps>
+
+## Make your first requests
+
+Add each code block below to the end of `quickstart.mjs`.
+
+<Steps>
+  <Step title="Create a project">
+    Send a `POST` request to `/projects` with a `name`:
+
+    ```javascript
+    const project = await taskflow("POST", "/projects", {
+      name: "Website launch",
+      description: "Tasks for the new website.",
+    });
+    console.log("Project:", project);
+    ```
+
+    The API returns the new project:
+
+    ```json
+    {
+      "project_id": "a814c1be-6437-49dd-9888-9ab458db6eb8",
+      "name": "Website launch",
+      "description": "Tasks for the new website.",
+      "created_at": "2026-12-01T11:28:37.484Z"
+    }
+    ```
+
+    <Warning>
+      Save the `project_id` in your own database. The API has no endpoint to list or look up projects, so you can't recover a lost ID.
+    </Warning>
+  </Step>
+
+  <Step title="Add a task">
+    Send a `POST` request to `/tasks` with the `project_id` and a `title`:
+
+    ```javascript
+    const task = await taskflow("POST", "/tasks", {
+      project_id: project.project_id,
+      title: "Write the homepage copy",
+    });
+    console.log("Task:", task);
+    ```
+
+    New tasks always start with the status `pending`:
+
+    ```json
+    {
+      "task_id": "53935fae-feb0-43fb-8177-76b553025025",
+      "project_id": "a814c1be-6437-49dd-9888-9ab458db6eb8",
+      "title": "Write the homepage copy",
+      "description": null,
+      "status": "pending",
+      "created_at": "2026-12-01T11:37:35.131Z",
+      "updated_at": "2026-12-01T11:37:35.131Z"
+    }
+    ```
+  </Step>
+
+  <Step title="List the tasks in your project">
+    ```javascript
+    const list = await taskflow("GET", `/projects/${project.project_id}/tasks`);
+    console.log(`Total tasks: ${list.total}`);
+    ```
+
+    The response includes the total and an array of tasks:
+
+    ```json
+    {
+      "project_id": "a814c1be-6437-49dd-9888-9ab458db6eb8",
+      "total": 1,
+      "tasks": [
+        {
+          "task_id": "53935fae-feb0-43fb-8177-76b553025025",
+          "title": "Write the homepage copy",
+          "status": "pending",
+          "...": "..."
+        }
+      ]
+    }
+    ```
+  </Step>
+
+  <Step title="Update the task status">
+    Send a `PATCH` request with only the fields you want to change:
+
+    ```javascript
+    const updated = await taskflow("PATCH", `/tasks/${task.task_id}`, {
+      status: "done",
+    });
+    console.log("Updated status:", updated.status);
+    ```
+
+    The API returns the full task with the new `status` and a new `updated_at` value.
+  </Step>
+
+  <Step title="Delete the task">
+    ```javascript
+    const deleted = await taskflow("DELETE", `/tasks/${task.task_id}`);
+    console.log(deleted.message);
+    ```
+
+    ```json
+    {
+      "message": "Task '53935fae-feb0-43fb-8177-76b553025025' was successfully deleted."
+    }
+    ```
+
+    Deleting a task is permanent.
+  </Step>
+
+  <Step title="Run the script">
+    Load the `.env` file and run the script:
+
+    ```bash
+    node --env-file=.env quickstart.mjs
+    ```
+
+    The output shows each step:
+
+    ```text
+    Project: { project_id: 'a814c1be-...', name: 'Website launch', ... }
+    Task: { task_id: '53935fae-...', status: 'pending', ... }
+    Total tasks: 1
+    Updated status: done
+    Task '53935fae-...' was successfully deleted.
+    ```
+  </Step>
+</Steps>
+
+## Next steps
+
+- Learn how the pieces fit together in [Core concepts](/drafts/concepts).
+- Handle failures with the [Errors](/drafts/errors) reference.
+- Check [Limitations](/drafts/limitations) before commiting to production.

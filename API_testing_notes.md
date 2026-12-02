@@ -14,7 +14,7 @@ This API allows the developer to create a project and manage the tasks within it
 
 ### /projects (POST)
 
-A post request to this endpoint creates a new project, the request requires a body with a **name** and description(optional).
+A post request to this endpoint creates a new project, the request needs a body with a **name** and description(optional).
 
 ### /tasks (POST)
 

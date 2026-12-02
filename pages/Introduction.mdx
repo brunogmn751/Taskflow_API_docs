@@ -1,0 +1,50 @@
+---
+title: "Introduction"
+description: "Break your workflow into projects and taks with ease building with Taskflow."
+---
+
+
+TaskFlow is a REST API made for managing tasks. It integrates into your project letting you automate task creations within a project and manage thei state from 'pending' to 'in_progress' and 'done'.
+
+Use TaskFlow when your product would benefit from having lightweight task tracking, for example:
+
+- A Discord, Slack or any messaging app bot that creates tasks from chat commands
+- A support system that opens a task for every new ticket
+- A back end for web or mobile to-do apps
+- Scripts and automations that track the progress of a job
+
+## How it works
+
+<Steps>
+  <Step title="Create a project">
+    A project groups related tasks. Save the `project_id` it returns.
+  </Step>
+  <Step title="Create tasks">
+    All tasks belong to a project and starts with the status `pending`.
+  </Step>
+  <Step title="Update and delete tasks">
+    Change a task status to 'in_progress', 'done' or delete it's no longer needed.
+  </Step>
+</Steps>
+
+
+<Warning>
+  Data created on Taskflow isn't persistent. All projects and tasks are erased when the API goes idle after a shor period of inactivity. Read [Limitations](/pages/Limitations) before you start building.
+</Warning>
+
+## Next steps
+
+<CardGroup cols={2}>
+  <Card title="Quickstart" icon="rocket" href="/pages/Quickstart">
+    Start creating tasks in minutes.
+  </Card>
+  <Card title="Core concepts" icon="diagram-project" href="/pages/Concepts">
+    Learn how projects, tasks, and statuses work together.
+  </Card>
+  <Card title="Authentication" icon="key" href="/pages/Authentication">
+    Set up your environment.
+  </Card>
+  <Card title="Errors" icon="triangle-exclamation" href="/pages/Errors">
+    Understand common error responses and how to fix them.
+  </Card>
+</CardGroup>

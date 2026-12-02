@@ -1,0 +1,59 @@
+---
+title: "Errors"
+description: "Error format, status codes, and how to fix common errors."
+---
+
+TaskFlow uses standard HTTP status codes. Every error response has the same JSON shape:
+
+```json
+{
+  "error": "Bad Request",
+  "message": "The 'name' field is required and must be a non-empty string."
+}
+```
+
+| Field | Description |
+| --- | --- |
+| `error` | Short name of the error type |
+| `message` | What went wrong and, often, instructions on how to fix it |
+
+## Status codes
+
+| Code | Meaning |
+| --- | --- |
+| `200` | The request succeeded. |
+| `201` | The resource was created. |
+| `400` | The request body is missing a required field or has an invalid value. |
+| `401` | The API key is missing or invalid. |
+| `404` | The project or task doesn't exist or the request was sent to an invalid path.|
+
+## Common errors
+
+<AccordionGroup>
+  <Accordion title="401: Missing or invalid API key">
+    Check that the `Authorization` header is present and uses the `Bearer` prefix: `Authorization: Bearer <your_api_key>`. See [Authentication](/drafts/authentication).
+  </Accordion>
+  <Accordion title="400: The 'name' field is required">
+    `POST /projects` needs a non-empty `name` string.
+  </Accordion>
+  <Accordion title="400: The 'title' field is required">
+    `POST /tasks` needs a non-empty `title` string, along with a `project_id`.
+  </Accordion>
+  <Accordion title="400: Invalid status">
+    The status must be exactly `pending`, `in_progress`, or `done`, in lowercase.
+
+    ```json
+    {
+      "error": "Bad Request",
+      "message": "Invalid status 'Done'. Allowed values are: pending, in_progress, done."
+    }
+    ```
+  </Accordion>
+  <Accordion title="404: No project found">
+    The `project_id` doesn't exist. Check for typos. If this happens after a period of inactivity it is possible the API went idle, erasing the data and you need to create the project again. See [Limitations](/drafts/limitations).
+  </Accordion>
+  <Accordion title="404: No task found">
+    The `task_id` doesn't exist, or the task was already deleted. If this happens after a period of inactivity it is possible the API went idle, erasing the data and you need to create the project again. See [Limitations](/drafts/limitations).
+  </Accordion>
+</AccordionGroup>
+

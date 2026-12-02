@@ -1,72 +1,62 @@
 {
   "$schema": "https://mintlify.com/docs.json",
-  "theme": "mint",
-  "name": "Mintlify Starter Kit",
+  "theme": "almond",
+  "name": "Taskflow API",
   "colors": {
-    "primary": "#16A34A",
-    "light": "#07C983",
-    "dark": "#15803D"
+    "primary": "#8a6d00",
+    "light": "#eda031",
+    "dark": "#272946"
   },
-  "favicon": "/favicon.svg",
+  "favicon": "/logo/Taskflow_icon.png",
   "navigation": {
     "pages": [
       {
         "group": "Getting Started",
+        "icon":"check",
         "pages": [
-          "index",
-          "quickstart"
+          "pages/Introduction",
+          "pages/Quickstart"
         ]
+      },
+      {
+        "group": "Learn",
+        "icon":"notebook",
+        "pages": [
+          "pages/Authentication",
+          "pages/Concepts"
+        ]
+      },
+      {
+        "group": "Troubleshooting",
+        "icon":"diamond-exclamation",
+        "pages": [
+          "pages/Limitations",
+          "pages/Errors"
+        ]
+      },
+      {
+        "group": "API reference",
+        "openapi": "openapi.yaml"
       }
-    ],
-    "global": {
-      "anchors": [
-        {
-          "anchor": "Documentation",
-          "href": "https://mintlify.com/docs",
-          "icon": "book-open-cover"
-        },
-        {
-          "anchor": "Blog",
-          "href": "https://mintlify.com/blog",
-          "icon": "newspaper"
-        }
-      ]
-    }
+    ]
   },
   "logo": {
-    "light": "/logo/light.svg",
-    "dark": "/logo/dark.svg"
+    "light": "/logo/Taskflow_light.png",
+    "dark": "/logo/Taskflow_dark.png"
   },
-  "navbar": {
-    "links": [
-      {
-        "label": "Support",
-        "href": "mailto:support@mintlify.com"
-      }
-    ],
-    "primary": {
-      "type": "button",
-      "label": "Dashboard",
-      "href": "https://app.mintlify.com"
-    }
-  },
+
   "contextual": {
     "options": [
       "copy",
       "view",
       "chatgpt",
-      "claude",
-      "perplexity",
-      "mcp",
-      "cursor",
-      "vscode"
+      "claude"
     ]
   },
   "footer": {
     "socials": {
-      "x": "https://x.com/mintlify",
-      "github": "https://github.com/mintlify",
-      "linkedin": "https://linkedin.com/company/mintlify"
+      "github": "https://github.com/brunogmn751",
+      "linkedin": "https://www.linkedin.com/in/bruno-azvd/"
     }
   }
 }

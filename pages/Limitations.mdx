@@ -1,0 +1,32 @@
+---
+title: "Limitations"
+description: "Behaviors and constraints to know before you integrate TaskFlow into your product."
+---
+
+
+**These behaviors come from testing the live API. Plan for them before you build on TaskFlow.**
+
+## Data isn't persistent
+
+The API erases all projects and tasks when it goes idle. Don't use TaskFlow as your only copy of any important data.
+
+## Cold starts
+
+The first request after an idle period can take from 15 to 60 seconds. That's the time it takes for the API to wake up, after that requests take less than a second.
+
+## Projects can only be created
+
+You can't list, recover, read, update, or delete a project. Make sure to store `project_id` when you create the project.
+
+## No endpoint for a single task
+
+To read one task, list all tasks in its project with `GET /projects/{project_id}/tasks` and filter by `task_id`.
+
+## Tasks can't move between projects
+
+`PATCH /tasks/{task_id}` ignores `project_id`. To move a task, create a new task in the target project and delete the old one.
+
+## Empty updates succeed
+
+The spec says `PATCH /tasks/{task_id}` requires at least one field. In practice, an empty body returns `200` and the task without changes. Validate the body on your side before you send it.
+

@@ -1,55 +1,43 @@
-# Mintlify Starter Kit
+<p align="center">
+  <img src="logo/Taskflow_dark.png" alt="TaskFlow" width="220">
+</p>
 
-Use the starter kit to get your docs deployed and ready to customize.
+# TaskFlow API documentation
 
-Click the green **Use this template** button at the top of this repo to copy the Mintlify starter kit. The starter kit contains examples with
+Public documentation for **TaskFlow**, a REST API for managing projects and tasks. The site is built with [Mintlify](https://mintlify.com) from an OpenAPI spec and from hands-on testing of the live API.
 
-- Guide pages
-- Navigation
-- Customizations
-- API reference pages
-- Use of popular components
+**Live documentation:** 
 
-**[Follow the full quickstart guide](https://starter.mintlify.com/quickstart)**
+## What's in the docs
 
-## AI-assisted writing
+T documentation is made with two goals in mind:
 
-Set up your AI coding tool to work with Mintlify:
+1. **Evaluation:** Helps devs decide whether TaskFlow belongs in their project.
+2. **Integration:** Guide devs on making their first requests and building with the API.
 
-```bash
-npx skills add https://mintlify.com/docs
+| Section | Pages | Purpose |
+| --- | --- | --- |
+| Getting started | Introduction, Quickstart | What TaskFlow does and a working script in five minutes |
+| Learn | Authentication, Concepts | How to authenticate and how projects, tasks, and statuses relate |
+| Troubleshooting | Limitations, Errors | Unexpected behaviors and how to fix common errors |
+| API reference | One page per endpoint | Generated from `openapi.yaml`, with an interactive playground |
+
+## How the content was researched
+
+Before writing, I tested every endpoint against the live API, including intentionally causing errors. The notes are in [`API_testing_notes.md`](API_testing_notes.md).
+
+While testing I even found behaviors that the spec doesn't document. The [Limitations](pages/Limitations.mdx) page covers them.
+
+## Repository structure
+
+```text
+├── docs.json              # Site configuration: theme, colors, navigation
+├── openapi.yaml           # API spec used to generate the API reference
+├── pages/                 # Documentation pages (MDX)
+├── logo/                  # Logos and favicon
+├── screenshots/           # Evidence from API testing
+├── API_testing_notes.md   # Test log for every endpoint
+├── proccess_log.md        # Audience analysis
+└── .mintignore            # Keeps notes and READMEs out of the published site
 ```
 
-This command installs Mintlify's documentation skill for your configured AI tools like Claude Code, Cursor, Windsurf, and others. The skill includes component reference, writing standards, and workflow guidance.
-
-See the guides for [Claude Code](https://www.mintlify.com/docs/guides/claude-code), [Codex](https://www.mintlify.com/docs/guides/codex), [Cursor](https://www.mintlify.com/docs/guides/cursor), and [Devin Desktop](https://www.mintlify.com/docs/guides/devin-desktop) for tool-specific setup.
-
-## Development
-
-Install the [Mintlify CLI](https://www.npmjs.com/package/mint) to preview your documentation changes locally. To install, use the following command:
-
-```
-npm i -g mint
-```
-
-Run the following command at the root of your documentation, where your `docs.json` is located:
-
-```
-mint dev
-```
-
-View your local preview at `http://localhost:3000`.
-
-## Publishing changes
-
-Install our GitHub app from your [dashboard](https://dashboard.mintlify.com/settings/organization/github-app) to propagate changes from your repo to your deployment. Changes are deployed to production automatically after pushing to the default branch.
-
-## Need help?
-
-### Troubleshooting
-
-- If your dev environment isn't running: Run `mint update` to ensure you have the most recent version of the CLI.
-- If a page loads as a 404: Make sure you are running in a folder with a valid `docs.json`.
-
-### Resources
-- [Mintlify documentation](https://mintlify.com/docs)
