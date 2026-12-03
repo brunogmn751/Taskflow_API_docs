@@ -1,7 +1,7 @@
 {
   "$schema": "https://mintlify.com/docs.json",
   "theme": "almond",
-  "name": "Taskflow API",
+  "name": "TaskFlow API",
   "colors": {
     "primary": "#8a6d00",
     "light": "#eda031",
@@ -41,8 +41,8 @@
     ]
   },
   "logo": {
-    "light": "/logo/Taskflow_light.png",
-    "dark": "/logo/Taskflow_dark.png"
+    "light": "/logo/TaskFlow_light.png",
+    "dark": "/logo/TaskFlow_dark.png"
   },
 
   "contextual": {
