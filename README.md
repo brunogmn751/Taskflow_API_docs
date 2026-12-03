@@ -42,11 +42,6 @@ The documentation is made with two goals in mind:
 | Troubleshooting | Limitations, Errors | Unexpected behaviors and how to fix common errors |
 | API reference | One page per endpoint | Generated from `openapi.yaml`, with an interactive playground |
 
-## How the content was researched
-
-Before writing, I tested every endpoint against the live API, including intentionally causing errors. The notes are in [`API_testing_notes.md`](API_testing_notes.md).
-
-While testing I even found behaviors that the spec doesn't document. The [Limitations](pages/Limitations.mdx) page covers them.
 
 ## Repository structure
 
